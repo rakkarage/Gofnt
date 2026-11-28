@@ -4,7 +4,7 @@ A small Godot 4 bitmap font editor for BMFont-style `.fnt` fonts and PNG atlases
 
 ## Features
 
-- Open, inspect, and edit bitmap fonts (`.fnt` text/XML + atlas image)
+- Open or drag and drop, inspect, and edit bitmap fonts (`.fnt` text/XML + atlas image)
 - Edit glyph metrics/rects, add/remove glyphs, and adjust kerning
 - Live text preview with zoom/pan atlas view
 - Trim glyph bounds and repack atlas with Shelf, MaxRects, or Skyline packing and adjustable padding
@@ -15,7 +15,7 @@ A small Godot 4 bitmap font editor for BMFont-style `.fnt` fonts and PNG atlases
 
 1. Open the project in Godot.
 2. Run the main scene (`res://font_editor.tscn`).
-3. Use **Open .fnt** to load a font, or **Import Image** / **Import TTF/OTF** to create one.
+3. Use **Open...** or drag and drop a `.fnt`, TTF/OTF, or image file onto the window to load/create a font, or use **Import Image** / **Import TTF/OTF**.
 4. Edit glyphs/font settings, preview changes, then **Save .fnt** / **Save PNG**.
 
 ## Project files

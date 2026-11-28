@@ -44,7 +44,8 @@ func _ready() -> void:
 	_refresh_preview()
 	_load_window_settings()
 	_load_file_dialog_favorites()
-	_set_status("Drop-ready: use Open .fnt to load a bitmap font (text BMFont) and its atlas PNG.  Toggle Fullscreen with F11 or the checkbox.")
+	get_viewport().files_dropped.connect(_on_files_dropped)
+	_set_status("Ready: open or drag and drop a .fnt, TTF/OTF, or image file.  Toggle Fullscreen with F11 or the checkbox.")
 
 func _exit_tree() -> void:
 	_save_file_dialog_favorites()
@@ -579,6 +580,43 @@ func _apply_texture_filter(filter_mode: int) -> void:
 		char_preview.texture_filter = tf
 	# note: BMFont .fnt doesn't store Godot texture filter; this affects editor preview/atlas rendering.
 
+func _handle_opened_path(path: String) -> void:
+	var low := path.to_lower()
+	if low.ends_with(".fnt"):
+		_load_font(path)
+	elif low.ends_with(".ttf") or low.ends_with(".otf"):
+		_show_ttf_options(path)
+	else:
+		_import_image(path)
+
+func _on_files_dropped(files: PackedStringArray) -> void:
+	if Engine.is_editor_hint():
+		return
+	if _generating_font:
+		_set_status("Font generation in progress...", false, true)
+		return
+	var paths: Array[String] = []
+	for f in files:
+		paths.append(str(f))
+	if paths.is_empty():
+		return
+	# Prefer .fnt, then .ttf/.otf, then supported images. This handles the
+	# common case of dropping a .fnt + .png pair (the .fnt already references
+	# its atlas) without double-loading.
+	var ext_groups: Array = [
+		[".fnt"],
+		[".ttf", ".otf"],
+		[".png", ".webp", ".jpg", ".jpeg", ".bmp"],
+	]
+	for ext_list in ext_groups:
+		for p in paths:
+			var low := p.to_lower()
+			for ext in ext_list:
+				if low.ends_with(ext):
+					_handle_opened_path(p)
+					return
+	_set_status("Unsupported dropped file type. Drop a .fnt, .ttf/.otf, or image.", true)
+
 func _on_open() -> void:
 	if _generating_font:
 		_set_status("Font generation in progress...", false, true)
@@ -608,13 +646,7 @@ func _on_open() -> void:
 					if FileAccess.file_exists(stripped):
 						path = stripped
 						break
-		var low := path.to_lower()
-		if low.ends_with(".fnt"):
-			_load_font(path)
-		elif low.ends_with(".ttf") or low.ends_with(".otf"):
-			_show_ttf_options(path)
-		else:
-			_import_image(path)
+		_handle_opened_path(path)
 		dlg.queue_free()
 	)
 	dlg.canceled.connect(func(): dlg.queue_free())

@@ -7,7 +7,7 @@
 
 ## Code map
 
-- `font_editor.gd` — main controller (`@tool`, extends `PanelContainer`). UI behavior lives in signal connections made in `_bind_ui()` and the `_on_*` handlers, not in `font_editor.tscn`; start there when tracing an action.
+- `font_editor.gd` — main controller (`@tool`, extends `PanelContainer`). UI behavior lives in signal connections made in `_bind_ui()`/`_ready()` and the `_on_*` handlers, not in `font_editor.tscn`; start there when tracing an action.
 - `bmfont.gd` — `class_name BMFontData` (`RefCounted`): parses/loads/saves `.fnt` text **and** XML, owns the atlas `Image`, glyphs and kerning. Global class, usable from any script.
 - `atlas_view.gd` (`FontAtlasView`), `char_preview.gd` (`CharPreview`), `ttf_preview.gd` — `@tool` UI components; `ttf_preview.gd` is the live fill/outline preview for the TTF import dialog.
 - All four scripts are `@tool`: they execute inside the editor, so a syntax or runtime error can break the editor itself.
