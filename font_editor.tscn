@@ -183,7 +183,7 @@ text = "Ready: open or drag and drop a .fnt, TTF/OTF, or image file.  Toggle Ful
 clip_text = true
 
 [node name="Atlas" type="Control" parent="Main/Left" unique_id=655105501]
-custom_minimum_size = Vector2(400, 300)
+custom_minimum_size = Vector2(360, 200)
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -197,7 +197,7 @@ theme_override_colors/font_color = Color(0.72, 0.84, 1, 1)
 text = "Live preview"
 
 [node name="PreviewEdit" type="TextEdit" parent="Main/Left" unique_id=791373931]
-custom_minimum_size = Vector2(0, 160)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 3
 text = "The quick brown fox jumps over the lazy dog.
@@ -209,7 +209,7 @@ theme_override_colors/font_color = Color(0.72, 0.84, 1, 1)
 text = "All chars (baseline / lineHeight)"
 
 [node name="CharPreview" type="Control" parent="Main/Left" unique_id=791373932]
-custom_minimum_size = Vector2(0, 80)
+custom_minimum_size = Vector2(0, 50)
 clip_contents = true
 layout_mode = 2
 mouse_filter = 2
@@ -226,7 +226,7 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="GlyphList" type="ItemList" parent="Main/Tabs/Glyph" unique_id=2122367414]
-custom_minimum_size = Vector2(0, 180)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_vertical = 3
 
