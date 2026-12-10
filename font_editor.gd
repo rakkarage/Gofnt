@@ -44,7 +44,9 @@ func _ready() -> void:
 	_refresh_preview()
 	_load_window_settings()
 	_load_file_dialog_favorites()
-	get_viewport().files_dropped.connect(_on_files_dropped)
+	var win := get_window()
+	if win and not win.files_dropped.is_connected(_on_files_dropped):
+		win.files_dropped.connect(_on_files_dropped)
 	_set_status("Ready: open or drag and drop a .fnt, TTF/OTF, or image file.  Toggle Fullscreen with F11 or the checkbox.")
 
 func _exit_tree() -> void:
