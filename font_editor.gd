@@ -964,7 +964,13 @@ func _on_repack() -> void:
 		if cw > 0 and ch > 0:
 			var d := c.duplicate(); d["id"] = id
 			rects.append({"c": d, "w": cw, "h": ch})
-	rects.sort_custom(func(a, b): return int(a.h) > int(b.h) or (int(a.h) == int(b.h) and int(a.w) > int(b.w)))
+	rects.sort_custom(func(a, b):
+		var ah := int(a.h); var bh := int(b.h)
+		if ah != bh: return ah > bh
+		var aw := int(a.w); var bw := int(b.w)
+		if aw != bw: return aw > bw
+		return int(a.c.id) < int(b.c.id)
+	)
 	var prefer_wide := int(settings.get("pack_tiebreaker", 0)) == 0
 	var best: Dictionary = {}
 	var best_area := 1 << 60
@@ -1828,7 +1834,13 @@ func _pack_rendered_font(font_face: String, font_size: int, rendered: Array, pad
 	for r in rendered:
 		if int(r.w) > 0 and int(r.h) > 0:
 			rects.append({"c": r, "w": int(r.w), "h": int(r.h)})
-	rects.sort_custom(func(a, b): return int(a.h) > int(b.h) or (int(a.h) == int(b.h) and int(a.w) > int(b.w)))
+	rects.sort_custom(func(a, b):
+		var ah := int(a.h); var bh := int(b.h)
+		if ah != bh: return ah > bh
+		var aw := int(a.w); var bw := int(b.w)
+		if aw != bw: return aw > bw
+		return int(a.c.get("cp", a.c.get("id", 0))) < int(b.c.get("cp", b.c.get("id", 0)))
+	)
 	var best := {}
 	var best_area := 1 << 60
 	for w in [64, 128, 256, 512, 768, 1024, 2048]:

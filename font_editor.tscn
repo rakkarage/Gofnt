@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" uid="uid://ci23ybeyqwbpu" path="res://font_editor.gd" id="1_66v0l"]
 [ext_resource type="Script" uid="uid://ukdsevt6ri0t" path="res://atlas_view.gd" id="2_wuqaj"]
-[ext_resource type="Script" path="res://char_preview.gd" id="3_cprev"]
-[ext_resource type="Script" path="res://ttf_preview.gd" id="4_ttfprev"]
+[ext_resource type="Script" uid="uid://fhnddfup46cc" path="res://char_preview.gd" id="3_cprev"]
+[ext_resource type="Script" uid="uid://bxypuongbe657" path="res://ttf_preview.gd" id="4_ttfprev"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66v0l"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7v5sf"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
-bg_color = Color(0.12176125, 0.13626875, 0.16528375, 0.89015)
+bg_color = Color(0.12464481, 0.14107469, 0.17393444, 0.9285975)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -23,6 +23,10 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="SB_TtfDialog"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 bg_color = Color(0.075, 0.088, 0.115, 0.98)
 border_width_left = 1
 border_width_top = 1
@@ -34,10 +38,6 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="SB_TtfHeader"]
 bg_color = Color(0.115, 0.15, 0.21, 1)
@@ -51,6 +51,8 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 5
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_i1b5u"]
 
 [sub_resource type="StyleBoxFlat" id="SB_TtfReset"]
 bg_color = Color(0.14, 0.18, 0.24, 1)
@@ -79,12 +81,13 @@ corner_radius_bottom_left = 5
 corner_detail = 5
 
 [node name="Gofnt" type="PanelContainer" unique_id=1027870048]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_66v0l")
+theme_override_styles/panel = SubResource("StyleBoxFlat_7v5sf")
 script = ExtResource("1_66v0l")
 
 [node name="Main" type="HBoxContainer" parent="." unique_id=465903012]
@@ -124,28 +127,30 @@ layout_mode = 2
 tooltip_text = "Trim all glyph rects to non-transparent bounds (does not detect new glyphs)"
 text = "Trim all"
 
-[node name="RepackPadLabel" type="Label" parent="Main/Left/Toolbar"]
+[node name="RepackPadLabel" type="Label" parent="Main/Left/Toolbar" unique_id=1873499539]
 layout_mode = 2
 tooltip_text = "Gap between packed glyphs when repacking an FNT (shared with TTF import)."
-text = "Pad:"
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Pad:"
 
-[node name="RepackPadSpin" type="SpinBox" parent="Main/Left/Toolbar"]
-layout_mode = 2
+[node name="RepackPadSpin" type="SpinBox" parent="Main/Left/Toolbar" unique_id=317037703]
 custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
 tooltip_text = "Atlas gap between packed glyphs when repacking an FNT (0 disables). Shared with TTF import padding."
-min_value = 0.0
 max_value = 32.0
+value = 2.0
 
-[node name="PackAlgoLabel" type="Label" parent="Main/Left/Toolbar"]
+[node name="PackAlgoLabel" type="Label" parent="Main/Left/Toolbar" unique_id=1674537508]
 layout_mode = 2
 tooltip_text = "Atlas packing algorithm used by Repack and TTF import (shared)."
-text = "Pack:"
+mouse_filter = 1
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Pack:"
 
-[node name="PackAlgoOption" type="OptionButton" parent="Main/Left/Toolbar"]
-layout_mode = 2
+[node name="PackAlgoOption" type="OptionButton" parent="Main/Left/Toolbar" unique_id=1610284030]
 custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
 tooltip_text = "Atlas packing algorithm used by Repack and TTF import (shared)."
 selected = 0
 item_count = 3
@@ -167,13 +172,14 @@ layout_mode = 2
 [node name="FullscreenCb" type="CheckBox" parent="Main/Left/Toolbar" unique_id=1213287436]
 layout_mode = 2
 tooltip_text = "Toggle fullscreen window mode (persisted across runs)"
+disabled = true
 text = "Fullscreen (F11)"
 
 [node name="StatusLbl" type="Label" parent="Main/Left" unique_id=754669334]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.74039996, 0.8432, 0.9648, 0.9296)
-text = "Drop-ready: use Open .fnt to load a bitmap font (text BMFont) and its atlas PNG.  Toggle Fullscreen with F11 or the checkbox."
+text = "Ready: open or drag and drop a .fnt, TTF/OTF, or image file.  Toggle Fullscreen with F11 or the checkbox."
 clip_text = true
 
 [node name="Atlas" type="Control" parent="Main/Left" unique_id=655105501]
@@ -203,9 +209,10 @@ theme_override_colors/font_color = Color(0.72, 0.84, 1, 1)
 text = "All chars (baseline / lineHeight)"
 
 [node name="CharPreview" type="Control" parent="Main/Left" unique_id=791373932]
-custom_minimum_size = Vector2(0, 90)
+custom_minimum_size = Vector2(0, 80)
+clip_contents = true
 layout_mode = 2
-size_flags_vertical = 1
+mouse_filter = 2
 script = ExtResource("3_cprev")
 
 [node name="Tabs" type="TabContainer" parent="Main" unique_id=1040893006]
@@ -426,12 +433,11 @@ text = "Remove sel"
 
 [node name="TtfDialog" type="AcceptDialog" parent="." unique_id=596652813]
 title = "Import TTF / OTF"
-dialog_hide_on_ok = false
-custom_minimum_size = Vector2(560, 420)
 theme_override_styles/panel = SubResource("SB_TtfDialog")
+dialog_hide_on_ok = false
+metadata/ttf_styled = true
 
 [node name="Scroll" type="ScrollContainer" parent="TtfDialog" unique_id=1843036406]
-layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
@@ -442,90 +448,90 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="Header" type="PanelContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="Header" type="PanelContainer" parent="TtfDialog/Scroll/VBox" unique_id=30640649]
 layout_mode = 2
 theme_override_styles/panel = SubResource("SB_TtfHeader")
 
-[node name="HeaderMargin" type="MarginContainer" parent="TtfDialog/Scroll/VBox/Header"]
+[node name="HeaderMargin" type="MarginContainer" parent="TtfDialog/Scroll/VBox/Header" unique_id=1294883836]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 11
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 11
 
-[node name="HeaderRow" type="HBoxContainer" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin"]
+[node name="HeaderRow" type="HBoxContainer" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin" unique_id=1831382224]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HeaderText" type="VBoxContainer" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow"]
+[node name="HeaderText" type="VBoxContainer" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow" unique_id=805704795]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 2
 
-[node name="Eyebrow" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText"]
+[node name="Eyebrow" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText" unique_id=510625511]
 layout_mode = 2
-text = "FONT IMPORTER   /   TTF  •  OTF"
 theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
 theme_override_font_sizes/font_size = 10
+text = "FONT IMPORTER   /   TTF  •  OTF"
 
-[node name="Title" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText"]
+[node name="Title" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText" unique_id=114100501]
 layout_mode = 2
-text = "Rasterize a vector font"
 theme_override_colors/font_color = Color(0.96, 0.975, 1, 1)
 theme_override_font_sizes/font_size = 18
+text = "Rasterize a vector font"
 
-[node name="FontName" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText"]
+[node name="FontName" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText" unique_id=1576442242]
 layout_mode = 2
-text = "—"
 tooltip_text = "The font file selected in Open."
-autowrap_mode = 3
 theme_override_colors/font_color = Color(0.72, 0.84, 1, 1)
 theme_override_font_sizes/font_size = 12
-
-[node name="SubTitle" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText"]
-layout_mode = 2
-text = "Bake outlines, fills and effects into a bitmap atlas."
+text = "—"
 autowrap_mode = 3
+
+[node name="SubTitle" type="Label" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow/HeaderText" unique_id=1271183066]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.58, 0.66, 0.78, 1)
 theme_override_font_sizes/font_size = 11
+text = "Bake outlines, fills and effects into a bitmap atlas."
+autowrap_mode = 3
 
-[node name="Preview" type="Control" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow"]
+[node name="Preview" type="Control" parent="TtfDialog/Scroll/VBox/Header/HeaderMargin/HeaderRow" unique_id=666320057]
 custom_minimum_size = Vector2(190, 96)
 layout_mode = 2
 size_flags_vertical = 4
 script = ExtResource("4_ttfprev")
 
-[node name="RasterTitle" type="Label" parent="TtfDialog/Scroll/VBox"]
+[node name="RasterTitle" type="Label" parent="TtfDialog/Scroll/VBox" unique_id=1543416267]
 layout_mode = 2
-text = "▌  01   RASTER"
 theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
 theme_override_font_sizes/font_size = 12
+text = "▌  01   RASTER"
 
-[node name="RasterGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="RasterGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox" unique_id=480541876]
 layout_mode = 2
-columns = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
+columns = 2
 
-[node name="SizeLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="SizeLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=583502017]
 layout_mode = 2
-text = "Size (px)"
 tooltip_text = " Glyph raster size in pixels."
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Size (px)"
 
-[node name="SizeSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="SizeSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1944458770]
 layout_mode = 2
 min_value = 6.0
 max_value = 128.0
 value = 16.0
 
-[node name="LineHeightModeLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="LineHeightModeLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1367339486]
 layout_mode = 2
-text = "Line height"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Line height"
 
-[node name="LineHeightOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="LineHeightOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=757518430]
 layout_mode = 2
 selected = 0
 item_count = 2
@@ -534,43 +540,43 @@ popup/item_0/id = 0
 popup/item_1/text = "Tight fit (lowest glyph)"
 popup/item_1/id = 1
 
-[node name="FilterLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="FilterLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=954347824]
 layout_mode = 2
-text = "Filtering"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Filtering"
 
-[node name="FilterCheck" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="FilterCheck" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1509945119]
 layout_mode = 2
 tooltip_text = "Linear texture filtering for smooth scaling. Pixel fonts usually want this off."
 text = "Smooth (linear)"
 
-[node name="PixelPerfectLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PixelPerfectLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1241679023]
 layout_mode = 2
-text = "Rasterize"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Rasterize"
 
-[node name="PixelPerfectCheck" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PixelPerfectCheck" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=461777145]
 layout_mode = 2
 tooltip_text = "Rasterize glyphs as 1-bit (no grayscale AA). Use for pixel fonts."
 text = "Pixel perfect (1-bit)"
 
-[node name="PaddingLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PaddingLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1466598720]
 layout_mode = 2
-text = "Atlas padding"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Atlas padding"
 
-[node name="PaddingSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PaddingSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1754209072]
 layout_mode = 2
 tooltip_text = "Atlas gap between packed glyphs (0 disables)."
 max_value = 32.0
 
-[node name="PackAlgoLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PackAlgoLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=1269134254]
 layout_mode = 2
-text = "Pack algorithm"
 tooltip_text = "How glyphs are packed into the atlas. Shared with the toolbar Repack control."
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Pack algorithm"
 
-[node name="PackAlgoOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="PackAlgoOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=678941724]
 layout_mode = 2
 tooltip_text = "Shelf: simple rows. MaxRects: tightest fit. Skyline: bottom-left contour packing."
 selected = 0
@@ -582,83 +588,85 @@ popup/item_1/id = 1
 popup/item_2/text = "Skyline (compact)"
 popup/item_2/id = 2
 
-[node name="TieLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="TieLabel" type="Label" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=824853664]
 layout_mode = 2
-text = "Atlas shape"
 tooltip_text = "Which dimension wins when glyph packing ties."
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Atlas shape"
 
-[node name="TieBox" type="HBoxContainer" parent="TtfDialog/Scroll/VBox/RasterGrid"]
+[node name="TieBox" type="HBoxContainer" parent="TtfDialog/Scroll/VBox/RasterGrid" unique_id=556656556]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TieWideRadio" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid/TieBox"]
+[node name="TieWideRadio" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid/TieBox" unique_id=1465954454]
 layout_mode = 2
 button_pressed = true
+button_group = SubResource("ButtonGroup_i1b5u")
 text = "Prefer wide"
 
-[node name="TieTallRadio" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid/TieBox"]
+[node name="TieTallRadio" type="CheckBox" parent="TtfDialog/Scroll/VBox/RasterGrid/TieBox" unique_id=168316014]
 layout_mode = 2
+button_group = SubResource("ButtonGroup_i1b5u")
 text = "Prefer tall"
 
-[node name="Sep1" type="ColorRect" parent="TtfDialog/Scroll/VBox"]
+[node name="Sep1" type="ColorRect" parent="TtfDialog/Scroll/VBox" unique_id=1434831909]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.45, 0.72, 1, 0.18)
 
-[node name="OutlineTitle" type="Label" parent="TtfDialog/Scroll/VBox"]
+[node name="OutlineTitle" type="Label" parent="TtfDialog/Scroll/VBox" unique_id=95292497]
 layout_mode = 2
-text = "▌  02   OUTLINE"
 theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
 theme_override_font_sizes/font_size = 12
+text = "▌  02   OUTLINE"
 
-[node name="OutlineGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="OutlineGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox" unique_id=2103829852]
 layout_mode = 2
-columns = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
+columns = 2
 
-[node name="OutlineLabel" type="Label" parent="TtfDialog/Scroll/VBox/OutlineGrid"]
+[node name="OutlineLabel" type="Label" parent="TtfDialog/Scroll/VBox/OutlineGrid" unique_id=1185432800]
 layout_mode = 2
-text = "Outline (px)"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Outline (px)"
 
-[node name="OutlineSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/OutlineGrid"]
+[node name="OutlineSpin" type="SpinBox" parent="TtfDialog/Scroll/VBox/OutlineGrid" unique_id=1238657074]
 layout_mode = 2
 max_value = 8.0
 
-[node name="OutlineColorLabel" type="Label" parent="TtfDialog/Scroll/VBox/OutlineGrid"]
+[node name="OutlineColorLabel" type="Label" parent="TtfDialog/Scroll/VBox/OutlineGrid" unique_id=1179585497]
 layout_mode = 2
-text = "Outline color"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Outline color"
 
-[node name="OutlineColorPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/OutlineGrid"]
+[node name="OutlineColorPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/OutlineGrid" unique_id=1252617655]
 custom_minimum_size = Vector2(120, 28)
 layout_mode = 2
 
-[node name="Sep2" type="ColorRect" parent="TtfDialog/Scroll/VBox"]
+[node name="Sep2" type="ColorRect" parent="TtfDialog/Scroll/VBox" unique_id=1431298183]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.45, 0.72, 1, 0.18)
 
-[node name="FillTitle" type="Label" parent="TtfDialog/Scroll/VBox"]
+[node name="FillTitle" type="Label" parent="TtfDialog/Scroll/VBox" unique_id=545501546]
 layout_mode = 2
-text = "▌  03   FILL"
 theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
 theme_override_font_sizes/font_size = 12
+text = "▌  03   FILL"
 
-[node name="FillGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="FillGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox" unique_id=200383000]
 layout_mode = 2
-columns = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
+columns = 2
 
-[node name="FillLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="FillLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=2145934679]
 layout_mode = 2
-text = "Fill style"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Fill style"
 
-[node name="FillOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="FillOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1538145386]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -669,12 +677,12 @@ popup/item_1/id = 1
 popup/item_2/text = "Procedural"
 popup/item_2/id = 2
 
-[node name="GradientLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradientLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1244103049]
 layout_mode = 2
-text = "Direction"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Direction"
 
-[node name="GradientOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradientOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1802224923]
 layout_mode = 2
 selected = 0
 item_count = 4
@@ -687,32 +695,32 @@ popup/item_2/id = 3
 popup/item_3/text = "Diagonal (TR-BL)"
 popup/item_3/id = 4
 
-[node name="GradFromLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradFromLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=2028870192]
 layout_mode = 2
-text = "From color"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "From color"
 
-[node name="GradFromPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradFromPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1030446197]
 custom_minimum_size = Vector2(120, 28)
 layout_mode = 2
 color = Color(1, 1, 1, 1)
 
-[node name="GradToLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradToLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=2109965717]
 layout_mode = 2
-text = "To color"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "To color"
 
-[node name="GradToPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="GradToPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1038402572]
 custom_minimum_size = Vector2(120, 28)
 layout_mode = 2
 color = Color(0.7, 0.85, 1, 1)
 
-[node name="ProcEffectLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="ProcEffectLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=370951810]
 layout_mode = 2
-text = "Effect"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Effect"
 
-[node name="ProcEffectOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="ProcEffectOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=1103488963]
 layout_mode = 2
 selected = 0
 item_count = 5
@@ -727,39 +735,39 @@ popup/item_3/id = 3
 popup/item_4/text = "Edge tint / bevel"
 popup/item_4/id = 4
 
-[node name="ProcColorLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="ProcColorLabel" type="Label" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=539996817]
 layout_mode = 2
-text = "Tint"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Tint"
 
-[node name="ProcColorPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid"]
+[node name="ProcColorPicker" type="ColorPickerButton" parent="TtfDialog/Scroll/VBox/FillGrid" unique_id=2005077327]
 custom_minimum_size = Vector2(120, 28)
 layout_mode = 2
 color = Color(1, 1, 1, 1)
 
-[node name="Sep3" type="ColorRect" parent="TtfDialog/Scroll/VBox"]
+[node name="Sep3" type="ColorRect" parent="TtfDialog/Scroll/VBox" unique_id=902806111]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 color = Color(0.45, 0.72, 1, 0.18)
 
-[node name="CharsTitle" type="Label" parent="TtfDialog/Scroll/VBox"]
+[node name="CharsTitle" type="Label" parent="TtfDialog/Scroll/VBox" unique_id=416517255]
 layout_mode = 2
-text = "▌  04   CHARACTERS"
 theme_override_colors/font_color = Color(0.45, 0.72, 1, 1)
 theme_override_font_sizes/font_size = 12
+text = "▌  04   CHARACTERS"
 
-[node name="CharsGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="CharsGrid" type="GridContainer" parent="TtfDialog/Scroll/VBox" unique_id=2135269981]
 layout_mode = 2
-columns = 2
 theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
+columns = 2
 
-[node name="CharsetPresetLabel" type="Label" parent="TtfDialog/Scroll/VBox/CharsGrid"]
+[node name="CharsetPresetLabel" type="Label" parent="TtfDialog/Scroll/VBox/CharsGrid" unique_id=1952122387]
 layout_mode = 2
-text = "Character set"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Character set"
 
-[node name="CharsetPresetOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/CharsGrid"]
+[node name="CharsetPresetOption" type="OptionButton" parent="TtfDialog/Scroll/VBox/CharsGrid" unique_id=1166731336]
 layout_mode = 2
 selected = 0
 item_count = 3
@@ -770,43 +778,43 @@ popup/item_1/id = 1
 popup/item_2/text = "Custom (text below)"
 popup/item_2/id = 2
 
-[node name="CharsetLabel" type="Label" parent="TtfDialog/Scroll/VBox/CharsGrid"]
+[node name="CharsetLabel" type="Label" parent="TtfDialog/Scroll/VBox/CharsGrid" unique_id=808372520]
 layout_mode = 2
-text = "Custom chars"
 theme_override_colors/font_color = Color(0.82, 0.87, 0.95, 1)
+text = "Custom chars"
 
-[node name="CharsetEdit" type="TextEdit" parent="TtfDialog/Scroll/VBox/CharsGrid"]
+[node name="CharsetEdit" type="TextEdit" parent="TtfDialog/Scroll/VBox/CharsGrid" unique_id=1895513384]
 custom_minimum_size = Vector2(300, 72)
 layout_mode = 2
 tooltip_text = "Used when a custom charset is needed. For ASCII or All existing, the preset above controls generation."
 text = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
 wrap_mode = 1
 
-[node name="InfoLabel" type="Label" parent="TtfDialog/Scroll/VBox"]
+[node name="InfoLabel" type="Label" parent="TtfDialog/Scroll/VBox" unique_id=1760692131]
 layout_mode = 2
-text = "Settings are remembered for the next import."
-autowrap_mode = 3
 theme_override_colors/font_color = Color(0.58, 0.66, 0.78, 1)
 theme_override_font_sizes/font_size = 11
+text = "Settings are remembered for the next import."
+autowrap_mode = 3
 
-[node name="Footer" type="HBoxContainer" parent="TtfDialog/Scroll/VBox"]
+[node name="Footer" type="HBoxContainer" parent="TtfDialog/Scroll/VBox" unique_id=239927662]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ResetBtn" type="Button" parent="TtfDialog/Scroll/VBox/Footer"]
+[node name="ResetBtn" type="Button" parent="TtfDialog/Scroll/VBox/Footer" unique_id=141788400]
 layout_mode = 2
 tooltip_text = "Restore every option to its default value."
+theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 1)
 theme_override_styles/normal = SubResource("SB_TtfReset")
 theme_override_styles/hover = SubResource("SB_TtfResetHover")
-theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 1)
 text = "↺  Reset defaults"
 
-[node name="FooterSpacer" type="Control" parent="TtfDialog/Scroll/VBox/Footer"]
+[node name="FooterSpacer" type="Control" parent="TtfDialog/Scroll/VBox/Footer" unique_id=2096214890]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HintLbl" type="Label" parent="TtfDialog/Scroll/VBox/Footer"]
+[node name="HintLbl" type="Label" parent="TtfDialog/Scroll/VBox/Footer" unique_id=1200879287]
 layout_mode = 2
-text = "Import replaces the current font."
 theme_override_colors/font_color = Color(0.5, 0.58, 0.7, 1)
 theme_override_font_sizes/font_size = 10
+text = "Import replaces the current font."
