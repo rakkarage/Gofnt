@@ -4,11 +4,11 @@ on:
     inputs:
       godot-version:
         description: Godot Version
-        default: '4.7'
+        default: "4.7"
         type: string
       imply-platform:
         description: Imply Platform
-        default: 'Web'
+        default: "Web"
         type: string
       environment:
         description: Pages Environment
@@ -21,7 +21,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write
   pages: write
   id-token: write
   deployments: write
